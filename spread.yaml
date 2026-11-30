@@ -15,13 +15,15 @@ backends:
   lxd:
     systems:
       - ubuntu-20.04:
-          workers: 2
+          workers: 1
       - ubuntu-22.04:
-          workers: 2
+          workers: 1
       - ubuntu-24.04:
-          workers: 2
+          workers: 1
 prepare: |
   set -e
+
+  . "$PROJECT_PATH/tests/tools/retry.sh"
 
   snap wait system seed.loaded
 
@@ -31,11 +33,11 @@ prepare: |
   # install lxd (previously removing the APT version, if there)
   [ -e /usr/bin/lxd ] && apt-get remove --purge --yes lxd lxd-client lxcfs liblxc1
   if snap list lxd >/dev/null; then
-      snap refresh --channel="$LXD_CHANNEL" lxd
+      retry 5 snap refresh --channel="$LXD_CHANNEL" lxd
   else
-      snap install --channel="$LXD_CHANNEL" lxd
+      retry 5 snap install --channel="$LXD_CHANNEL" lxd
   fi
-  snap install yq
+  retry 5 snap install yq
 
   # Hold snap refreshes for 24h.
   snap set system refresh.hold="$(date --date=tomorrow +%Y-%m-%dT%H:%M:%S%:z)"
