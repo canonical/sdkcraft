@@ -10,7 +10,6 @@ endif
 ifdef VERSION_CODENAME
 UV_TEST_GROUPS += "--group=dev-$(VERSION_CODENAME)"
 UV_DOCS_GROUPS += "--group=dev-$(VERSION_CODENAME)"
-UV_LINT_GROUPS += "--group=dev-$(VERSION_CODENAME)"
 UV_TICS_GROUPS += "--group=dev-$(VERSION_CODENAME)"
 endif
 
@@ -21,6 +20,9 @@ format: format-ruff format-codespell format-prettier format-pre-commit  ## Run a
 
 .PHONY: lint
 lint: lint-ruff lint-codespell lint-mypy lint-prettier lint-pyright lint-shellcheck lint-twine lint-uv-lockfile  ## Run all linters
+
+.PHONY: lint-code
+lint-code: lint  ## Run code linters
 
 .PHONY: test-units
 test-units:  ## Run unit tests
