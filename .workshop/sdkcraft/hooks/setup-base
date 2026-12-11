@@ -1,2 +1,8 @@
 apt-get update
 apt-get install make shellcheck
+
+# Workaround for https://github.com/pyca/cryptography/issues/15072. OpenSSL is
+# conditionally imported by ws4py, but is not a dependency. Python picks it up
+# from the apt package. OpenSSL imports cryptography, which *is* a dependency,
+# and the version pinned by uv isn't compatible, even on 26.04.
+apt-get autoremove --purge python3-openssl
