@@ -1,7 +1,2 @@
-# Craft-parts requires certain apt files and directories to exist.
-# See https://github.com/canonical/craft-parts/issues/976.
-# This command (run as root) creates them ahead of time.
-python3 -c 'from apt.cache import Cache; Cache(rootdir="/")'
-
 apt-get update
 apt-get install make shellcheck
