@@ -55,7 +55,13 @@ dev-oracular = [
     "python-apt~=2.9.0;sys_platform=='linux'",
 ]
 dev-plucky = [
-    "python-apt>=2.9.0;sys_platform=='linux'",
+    "python-apt~=2.9.0;sys_platform=='linux'",
+]
+dev-questing = [
+    "python-apt~=3.0.0;sys_platform=='linux'",
+]
+dev-resolute = [
+    "python-apt~=3.0.0;sys_platform=='linux'",
 ]
 
 [build-system]
@@ -324,6 +330,8 @@ conflicts = [
         { group = "dev-noble" },
         { group = "dev-oracular" },
         { group = "dev-plucky" },
+        { group = "dev-questing" },
+        { group = "dev-resolute" },
     ],
 ]
 
