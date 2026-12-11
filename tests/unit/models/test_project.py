@@ -65,6 +65,15 @@ def test_project_create_valid(project_data: dict[str, Any]):
     assert project.package_repositories is None
 
 
+# Ensure a 26.04 base doesn't require a development build-base.
+def test_project_base_and_build_base(project_data: dict[str, Any]):
+    data = {**project_data, "base": "ubuntu@26.04", "build-base": "ubuntu@26.04"}
+    project = Project.unmarshal(data)
+
+    assert project.base == "ubuntu@26.04"
+    assert project.build_base == "ubuntu@26.04"
+
+
 def test_project_assumes(project_data: dict[str, Any]):
     project = Project.unmarshal(project_data | {"assumes": ["workshop1.0"]})
 

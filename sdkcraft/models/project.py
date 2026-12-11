@@ -22,10 +22,19 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Annotated, Any, Literal, Protocol, runtime_checkable
+from typing import (
+    TYPE_CHECKING,
+    Annotated,
+    Any,
+    Literal,
+    Protocol,
+    override,
+    runtime_checkable,
+)
 
 from craft_application import models
 from craft_application.models import project
+from craft_providers.bases.ubuntu import BuilddBaseAlias
 from pydantic import AfterValidator, AnyUrl, BeforeValidator, Discriminator, Field
 
 from sdkcraft.models.constraints import (
@@ -39,6 +48,9 @@ from sdkcraft.models.constraints import (
     SlotName,
     UserGroupID,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 WORKSHOP_UID_GID = 1000
 ROOT_UMASK = 0o022
@@ -285,6 +297,15 @@ class Project(models.Project):
     plugs: Plugs = {}
     slots: Slots = {}
     parts: dict[str, Part] = DEFAULT_PART
+
+    # TODO: remove this when craft-application removes RESOLUTE from devel_bases.  # noqa:FIX002
+    @classmethod
+    @override
+    def _get_devel_bases(cls) -> Iterable[project.DevelBaseInfo]:
+        devel_bases = super()._get_devel_bases()
+        return [
+            b for b in devel_bases if b.current_devel_base != BuilddBaseAlias.RESOLUTE
+        ]
 
 
 def export_schema() -> None:
